@@ -1,0 +1,40 @@
+services:
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: aether-pilot-valkey
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: aether-pilot-postgres
+    environment:
+      POSTGRES_DB: aether_pilot
+      POSTGRES_USER: pilot
+      POSTGRES_PASSWORD: pilot_secret
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pilot -d aether_pilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+
+  ollama:
+    image: ollama/ollama:0.5.7
+    container_name: aether-pilot-ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - pilot_ollama_models:/root/.ollama
+    mem_limit: 4g
+
+volumes:
+  pilot_ollama_models:

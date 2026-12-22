@@ -1,0 +1,27 @@
+# NOTICE — Atribución de Terceros
+
+Aether separa explícitamente la licencia de su código propio (MIT) de las licencias
+de librerías, infraestructura, motores de IA, pesos de modelos y tipografías.
+
+## 1. Librerías y SDKs principales
+- **Python / FastAPI / Pydantic / SQLAlchemy / Alembic / ARQ / argon2-cffi / python-docx**: MIT / PSF-2.0
+- **asyncpg / OpenTelemetry / Prometheus / TypeScript / cryptography**: Apache-2.0 (o dual Apache-2.0 / BSD)
+- **httpx / pypdf**: BSD-3-Clause
+- **pgvector**: PostgreSQL License
+- **React / React Router / Vite / Tailwind CSS / Radix UI**: MIT
+- **Lucide**: ISC
+
+## 2. Servicios de infraestructura
+- **PostgreSQL 16 + pgvector**: PostgreSQL License
+- **Valkey 8**: BSD-3-Clause (sustituye a Redis 7.4+ RSALv2/SSPLv1)
+- **MinIO (solo entorno local de desarrollo)**: AGPLv3 — en producción cloud se utiliza AWS S3 / Cloudflare R2.
+- **Grafana (observabilidad interna opcional)**: AGPLv3
+
+## 3. Motor de IA vs. Pesos de modelos (Apache-2.0 por defecto)
+- **Ollama** (motor local): MIT
+- **qwen2.5** (pesos LLM por defecto): Apache-2.0
+- **nomic-embed-text** (pesos de embeddings por defecto): Apache-2.0
+
+## 4. Tipografías
+- **Inter**: SIL Open Font License 1.1
+- **JetBrains Mono**: SIL Open Font License 1.1

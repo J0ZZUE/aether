@@ -1,0 +1,140 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: aether-postgres
+    environment:
+      POSTGRES_DB: aether
+      POSTGRES_USER: aether
+      POSTGRES_PASSWORD: ${AETHER_PG_PASSWORD:-aether_dev_pass}
+    ports:
+      - "127.0.0.1:${AETHER_PG_PORT:-15432}:5432"
+    volumes:
+      - aether_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aether -d aether"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+    networks:
+      - backend_net
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: aether-valkey
+    ports:
+      - "127.0.0.1:${AETHER_VALKEY_PORT:-16379}:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
+    networks:
+      - backend_net
+
+  minio:
+    image: minio/minio:RELEASE.2025-02-28T09-55-16Z
+    container_name: aether-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${AETHER_S3_ACCESS_KEY:-aether_minio_dev}
+      MINIO_ROOT_PASSWORD: ${AETHER_S3_SECRET_KEY:-aether_minio_dev_secret}
+    ports:
+      - "127.0.0.1:${AETHER_MINIO_PORT:-19000}:9000"
+      - "127.0.0.1:${AETHER_MINIO_CONSOLE_PORT:-19001}:9001"
+    volumes:
+      - aether_minio_data:/data
+    mem_limit: 512m
+    networks:
+      - backend_net
+
+  ollama:
+    image: ollama/ollama:0.5.7
+    container_name: aether-ollama
+    profiles: ["local-ai"]
+    ports:
+      - "127.0.0.1:${AETHER_OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - aether_ollama_models:/root/.ollama
+    mem_limit: 4g
+    networks:
+      - backend_net
+
+  api:
+    build:
+      context: ./backend
+    container_name: aether-api
+    environment:
+      AETHER_ENV: ${AETHER_ENV:-development}
+      AETHER_LOG_LEVEL: ${AETHER_LOG_LEVEL:-INFO}
+      AETHER_CORS_ORIGINS: ${AETHER_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      AETHER_DATABASE_URL: postgresql+asyncpg://aether:${AETHER_PG_PASSWORD:-aether_dev_pass}@postgres:5432/aether
+      AETHER_VALKEY_URL: redis://valkey:6379/0
+      AETHER_S3_ENDPOINT: http://minio:9000
+      AETHER_S3_BUCKET: ${AETHER_S3_BUCKET:-aether-documents}
+      AETHER_S3_ACCESS_KEY: ${AETHER_S3_ACCESS_KEY:-aether_minio_dev}
+      AETHER_S3_SECRET_KEY: ${AETHER_S3_SECRET_KEY:-aether_minio_dev_secret}
+      AETHER_JWT_SECRET: ${AETHER_JWT_SECRET:-dev-only-change-me-at-least-32-bytes-long-secret}
+      AETHER_ENCRYPTION_KEYS: ${AETHER_ENCRYPTION_KEYS:-v1:ZGV2LW9ubHktMzItYnl0ZXMta2V5LWZvci1hZXRoZXI=}
+      AETHER_ACTIVE_ENCRYPTION_KEY_ID: ${AETHER_ACTIVE_ENCRYPTION_KEY_ID:-v1}
+      AETHER_ALLOWED_INTERNAL_HOSTS: ${AETHER_ALLOWED_INTERNAL_HOSTS:-ollama}
+      AETHER_OLLAMA_URL: http://ollama:11434
+    ports:
+      - "127.0.0.1:${AETHER_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    mem_limit: 512m
+    networks:
+      - frontend_net
+      - backend_net
+
+  worker:
+    build:
+      context: ./backend
+    container_name: aether-worker
+    command: ["arq", "app.worker.WorkerSettings"]
+    environment:
+      AETHER_ENV: ${AETHER_ENV:-development}
+      AETHER_DATABASE_URL: postgresql+asyncpg://aether:${AETHER_PG_PASSWORD:-aether_dev_pass}@postgres:5432/aether
+      AETHER_VALKEY_URL: redis://valkey:6379/0
+      AETHER_S3_ENDPOINT: http://minio:9000
+      AETHER_S3_BUCKET: ${AETHER_S3_BUCKET:-aether-documents}
+      AETHER_S3_ACCESS_KEY: ${AETHER_S3_ACCESS_KEY:-aether_minio_dev}
+      AETHER_S3_SECRET_KEY: ${AETHER_S3_SECRET_KEY:-aether_minio_dev_secret}
+      AETHER_JWT_SECRET: ${AETHER_JWT_SECRET:-dev-only-change-me-at-least-32-bytes-long-secret}
+      AETHER_ENCRYPTION_KEYS: ${AETHER_ENCRYPTION_KEYS:-v1:ZGV2LW9ubHktMzItYnl0ZXMta2V5LWZvci1hZXRoZXI=}
+      AETHER_ACTIVE_ENCRYPTION_KEY_ID: ${AETHER_ACTIVE_ENCRYPTION_KEY_ID:-v1}
+      AETHER_OLLAMA_URL: http://ollama:11434
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    mem_limit: 512m
+    networks:
+      - backend_net
+
+  web:
+    build:
+      context: ./frontend
+    container_name: aether-web
+    ports:
+      - "127.0.0.1:${AETHER_WEB_PORT:-5173}:8080"
+    depends_on:
+      - api
+    mem_limit: 128m
+    networks:
+      - frontend_net
+
+networks:
+  frontend_net:
+  backend_net:
+
+volumes:
+  aether_pg_data:
+  aether_minio_data:
+  aether_ollama_models:
