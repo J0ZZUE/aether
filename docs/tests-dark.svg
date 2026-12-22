@@ -22,7 +22,7 @@
   <g transform="translate(894, 58)">
     <rect width="270" height="104" rx="14" fill="#171a1f" stroke="#2c313a"/>
     <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#3eb5c6">FRONTEND &amp; PLAYWRIGHT</text>
-    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f1f3f5">8 PNG 2×</text>
+    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f1f3f5">10 PNG 2×</text>
     <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">Vitest 2/2 · tsc 0 · 2880×1800</text>
   </g>
 </svg>

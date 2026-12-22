@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
+import { Brain, Search, Trash2 } from "lucide-react";
 import { apiFetch, type MemoryEntry } from "../lib/api";
 import { useAppStore } from "../store/useAppStore";
 import { StatusState } from "../components/StatusState";
@@ -10,6 +10,7 @@ export function MemoryPage() {
   const queryClient = useQueryClient();
   const [key, setKey] = useState("");
   const [content, setContent] = useState("");
+  const [search, setSearch] = useState("");
 
   const memoriesQuery = useQuery<MemoryEntry[]>({
     queryKey: ["memories", wsId],
@@ -38,13 +39,35 @@ export function MemoryPage() {
 
   if (!wsId) return <StatusState kind="loading" title="Cargando espacio…" />;
 
+  const memories = memoriesQuery.data || [];
+  const q = search.trim().toLowerCase();
+  const filtered = q
+    ? memories.filter((m) => `${m.key} ${m.content}`.toLowerCase().includes(q))
+    : memories;
+
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-semibold">Memoria persistente</h2>
-        <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-          Inspecciona o elimina en cualquier momento tus recuerdos guardados en este espacio.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">Memoria persistente</h2>
+          <p className="text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
+            Inspecciona, filtra o elimina definitivamente tus recuerdos guardados en este espacio.
+          </p>
+        </div>
+        <div className="relative">
+          <Search
+            size={13}
+            className="absolute left-3 top-1/2 -translate-y-1/2"
+            style={{ color: "var(--text-secondary)" }}
+          />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Filtrar recuerdos…"
+            className="aether-input rounded-xl pl-8 pr-3 py-1.5 text-xs w-52"
+          />
+        </div>
       </div>
 
       <form
@@ -52,57 +75,61 @@ export function MemoryPage() {
           e.preventDefault();
           if (key.trim() && content.trim()) addMemory.mutate();
         }}
-        className="rounded-2xl border p-5 flex flex-col md:flex-row gap-3"
-        style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+        className="aether-card rounded-2xl p-5 flex flex-col md:flex-row gap-3"
       >
         <input
           type="text"
           value={key}
           onChange={(e) => setKey(e.target.value)}
           placeholder="Clave (ej. idioma)"
-          className="md:w-48 rounded-xl border px-3 py-2 text-sm"
-          style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
+          className="aether-input md:w-48 rounded-xl px-3.5 py-2 text-sm font-mono"
         />
         <input
           type="text"
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Contenido a recordar"
-          className="flex-1 rounded-xl border px-3 py-2 text-sm"
-          style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
+          className="aether-input flex-1 rounded-xl px-3.5 py-2 text-sm"
         />
         <button
           type="submit"
-          className="px-4 py-2 rounded-xl text-xs font-medium cursor-pointer"
-          style={{ backgroundColor: "var(--accent)", color: "var(--accent-contrast)" }}
+          className="aether-btn-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
         >
-          Guardar
+          Guardar recuerdo
         </button>
       </form>
 
-      {(memoriesQuery.data || []).length === 0 && !memoriesQuery.isLoading && (
-        <StatusState kind="empty" title="Sin recuerdos guardados" description="Agrega una preferencia o contexto persistente." />
+      {filtered.length === 0 && !memoriesQuery.isLoading && (
+        <StatusState kind="empty" title="Sin recuerdos coincidentes" description="Agrega una preferencia o ajusta el filtro." />
       )}
 
-      <div className="space-y-2">
-        {(memoriesQuery.data || []).map((m) => (
-          <div
-            key={m.id}
-            className="rounded-xl border px-4 py-3 flex items-center justify-between text-sm"
-            style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-          >
-            <div>
-              <p className="font-medium">{m.key}</p>
-              <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {filtered.map((m) => (
+          <div key={m.id} className="aether-card aether-card-hover rounded-2xl p-4 flex items-start justify-between gap-3">
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex items-center gap-2">
+                <Brain size={14} style={{ color: "var(--accent)" }} />
+                <span className="font-mono font-semibold text-sm truncate">{m.key}</span>
+                <span
+                  className="text-[10px] px-2 py-0.5 rounded-full"
+                  style={{ backgroundColor: "var(--bg-subtle)", color: "var(--text-secondary)" }}
+                >
+                  {m.scope}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                 {m.content}
+              </p>
+              <p className="text-[10px] tabular-nums" style={{ color: "var(--text-secondary)" }}>
+                {new Date(m.created_at).toLocaleString()}
               </p>
             </div>
             <button
               type="button"
               aria-label={`Eliminar memoria ${m.key}`}
               onClick={() => removeMemory.mutate(m.id)}
-              className="p-2 rounded-lg cursor-pointer"
-              style={{ color: "var(--status-error)" }}
+              className="p-2 rounded-lg cursor-pointer hover:opacity-80 shrink-0"
+              style={{ color: "var(--status-error)", backgroundColor: "var(--status-error-soft)" }}
             >
               <Trash2 size={14} />
             </button>

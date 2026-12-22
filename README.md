@@ -133,19 +133,25 @@ Trabajar con IA en producción suele fragmentarse entre interfaces desconectadas
   </picture>
 </p>
 
+### Paleta de comandos `⌘K` (Liquid Glass)
+
+<p align="center">
+  <img src="docs/screenshots/10-command-palette-dark.png" alt="Paleta de comandos ⌘K de Aether en Liquid Glass" width="100%" />
+</p>
+
 Capturas reales **Retina `2×` (`2880×1800`)** tomadas con **Playwright (Chromium)** sobre el stack vivo en **Docker Compose** (`nginx` → `FastAPI` → `PostgreSQL 16` + `Valkey 8`):
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/05-documents-light.png" alt="Módulo de Documentos y Colecciones RAG en Aether" width="100%" />
+      <img src="docs/screenshots/05-documents-light.png" alt="Módulo de Documentos y Colecciones RAG con fragmentos expandidos" width="100%" />
       <br />
-      <sub><strong>Documentos y Colecciones</strong> — Ingesta segura de PDF, MD, TXT y DOCX con validación anti-<em>zip-bomb</em> y versionado atómico.</sub>
+      <sub><strong>Documentos y Colecciones</strong> — Zona <em>drag-and-drop</em>, badges por formato e inspección real de <code>chunks</code> indexados.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/06-agents-dark.png" alt="Módulo de Agentes y permisos default-deny en Aether" width="100%" />
+      <img src="docs/screenshots/06-agents-dark.png" alt="Módulo de Agentes con probador default-deny en vivo" width="100%" />
       <br />
-      <sub><strong>Agentes y permisos</strong> — Prompts versionados (<code>prompt v1</code>) y matriz <em>default-deny</em> para las 6 herramientas seguras.</sub>
+      <sub><strong>Agentes y permisos</strong> — Tool runner en vivo demostrando bloqueo real <code>403 Default-Deny</code>.</sub>
     </td>
   </tr>
   <tr>
@@ -155,9 +161,21 @@ Capturas reales **Retina `2×` (`2880×1800`)** tomadas con **Playwright (Chromi
       <sub><strong>Modelos y Proveedores</strong> — Ollama local, OpenAI-compatible, Anthropic y Gemini; claves cifradas (<code>sk-...abcd</code>).</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/08-admin-dark.png" alt="Panel de Administración, cuotas FinOps y auditoría en Aether" width="100%" />
+      <img src="docs/screenshots/08-memory-dark.png" alt="Módulo de Memoria persistente con búsqueda en tiempo real" width="100%" />
       <br />
-      <sub><strong>Administración y Auditoría</strong> — Consumo de tokens, cuotas FinOps y eventos de seguridad (<code>agent.tool_denied</code>, <code>provider.create</code>).</sub>
+      <sub><strong>Memoria persistente</strong> — Fichas con filtro en vivo, <code>scope</code>, fecha localizada y borrado definitivo.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/09-admin-dark.png" alt="Panel de Administración, barra de cuota FinOps y auditoría" width="100%" />
+      <br />
+      <sub><strong>Administración y Auditoría</strong> — Barra FinOps, KPIs <code>tabular-nums</code> y filtros por tipo de evento.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/04-chat-rag-light.png" alt="Chat RAG de Aether en modo claro con citas verificables" width="100%" />
+      <br />
+      <sub><strong>Chat RAG (Modo Claro)</strong> — Tema calibrado WCAG 2.1 AA con citas verificables y <em>prompt starters</em>.</sub>
     </td>
   </tr>
 </table>
@@ -183,11 +201,19 @@ Capturas reales **Retina `2×` (`2880×1800`)** tomadas con **Playwright (Chromi
 | **Rendimiento en vivo (`/api/v1/workspaces`)** | `PASÓ` | `avg = 4.4 ms`, **`p95 = 5.6 ms`** (SLO `< 250 ms`). |
 | **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASÓ` | **`21/21` tests**, `All checks passed!`, `63` archivos sin errores de tipo. |
 | **Frontend (`tsc`, `vitest`, `vite build`)** | `PASÓ` | `0` errores TypeScript, **`2/2` tests** Vitest, bundle de producción compilado. |
-| **Playwright E2E visual (`1440×900 @2x`)** | `PASÓ` | **`8` capturas PNG sin pérdida (`2880×1800`)** incluyendo citas RAG en vivo. |
+| **Playwright E2E visual (`1440×900 @2x`)** | `PASÓ` | **`10` capturas PNG sin pérdida (`2880×1800`)** incluyendo citas RAG, chunks, `403` y `⌘K`. |
 
 ---
 
 ## Módulos y capacidades
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/modules-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/modules-light.svg" />
+    <img alt="Mapa de los 9 módulos funcionales de Aether" src="docs/modules-dark.svg" width="100%" />
+  </picture>
+</p>
 
 1. **Identidad:** Argon2id, JWT corto (`15 min`), Refresh opaco rotatorio en cookie `HttpOnly` y **CSRF *double-submit***.
 2. **Conversaciones:** chats persistentes, streaming **SSE** y cancelación cooperativa en vivo.

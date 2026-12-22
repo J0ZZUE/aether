@@ -90,19 +90,25 @@ Running AI in production often fragments across disconnected UIs, leaked API key
   </picture>
 </p>
 
+### Command Palette `⌘K` (Liquid Glass)
+
+<p align="center">
+  <img src="docs/screenshots/10-command-palette-dark.png" alt="Aether ⌘K Command Palette in Liquid Glass" width="100%" />
+</p>
+
 Real **Retina `2×` (`2880×1800`)** screenshots captured with **Playwright (Chromium)** against the live **Docker Compose** stack (`nginx` → `FastAPI` → `PostgreSQL 16` + `Valkey 8`):
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/05-documents-light.png" alt="Aether Documents and RAG Collections" width="100%" />
+      <img src="docs/screenshots/05-documents-light.png" alt="Aether Documents and RAG Collections with expanded chunks" width="100%" />
       <br />
-      <sub><strong>Documents &amp; Collections</strong> — Secure PDF, MD, TXT &amp; DOCX ingestion with anti-<em>zip-bomb</em> checks and atomic versioning.</sub>
+      <sub><strong>Documents &amp; Collections</strong> — Drag-and-drop ingestion, format badges, and live indexed <code>chunk</code> inspection.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/06-agents-dark.png" alt="Aether Agents and default-deny permissions" width="100%" />
+      <img src="docs/screenshots/06-agents-dark.png" alt="Aether Agents with live default-deny tool runner" width="100%" />
       <br />
-      <sub><strong>Agents &amp; Permissions</strong> — Versioned prompts (<code>prompt v1</code>) and <em>default-deny</em> matrix for 6 safe tools.</sub>
+      <sub><strong>Agents &amp; Permissions</strong> — Live tool runner proving real <code>403 Default-Deny</code> enforcement.</sub>
     </td>
   </tr>
   <tr>
@@ -112,9 +118,21 @@ Real **Retina `2×` (`2880×1800`)** screenshots captured with **Playwright (Chr
       <sub><strong>Models &amp; Providers</strong> — Local Ollama, OpenAI-compatible, Anthropic &amp; Gemini; encrypted keys (<code>sk-...abcd</code>).</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/08-admin-dark.png" alt="Aether Administration, FinOps quotas and audit logs" width="100%" />
+      <img src="docs/screenshots/08-memory-dark.png" alt="Aether persistent memory with live search" width="100%" />
       <br />
-      <sub><strong>Administration &amp; Audit</strong> — Token usage, FinOps quotas, and security events (<code>agent.tool_denied</code>, <code>provider.create</code>).</sub>
+      <sub><strong>Persistent Memory</strong> — Live search filter, <code>scope</code> badges, localized dates, and permanent deletion.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/09-admin-dark.png" alt="Aether Administration, FinOps quota bar and audit logs" width="100%" />
+      <br />
+      <sub><strong>Administration &amp; Audit</strong> — FinOps quota bar, <code>tabular-nums</code> KPIs, and event-type filters.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/04-chat-rag-light.png" alt="Aether Chat RAG in light mode with verifiable citations" width="100%" />
+      <br />
+      <sub><strong>Chat RAG (Light Mode)</strong> — WCAG 2.1 AA calibrated theme with verifiable citations and prompt starters.</sub>
     </td>
   </tr>
 </table>
@@ -140,11 +158,19 @@ Real **Retina `2×` (`2880×1800`)** screenshots captured with **Playwright (Chr
 | **Live performance (`/api/v1/workspaces`)** | `PASSED` | `avg = 4.4 ms`, **`p95 = 5.6 ms`** (SLO `< 250 ms`). |
 | **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASSED` | **`21/21` tests**, `All checks passed!`, `63` source files clean. |
 | **Frontend (`tsc`, `vitest`, `vite build`)** | `PASSED` | `0` TypeScript errors, **`2/2` Vitest tests**, production bundle built. |
-| **Playwright visual E2E (`1440×900 @2x`)** | `PASSED` | **`8` lossless PNG screenshots (`2880×1800`)** with live RAG citations. |
+| **Playwright visual E2E (`1440×900 @2x`)** | `PASSED` | **`10` lossless PNG screenshots (`2880×1800`)** including RAG citations, chunks, `403`, and `⌘K`. |
 
 ---
 
 ## Modules and Capabilities
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/modules-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/modules-light.svg" />
+    <img alt="Aether 9 functional modules map" src="docs/modules-dark.svg" width="100%" />
+  </picture>
+</p>
 
 1. **Identity:** Argon2id, short-lived JWT (`15 min`), rotating `HttpOnly` refresh token, and **CSRF double-submit**.
 2. **Conversations:** persistent chats, **SSE streaming**, and cooperative cancellation.

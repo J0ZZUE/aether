@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="Mapa de los 9 módulos de Aether">
+  <rect width="1200" height="270" rx="18" fill="#0b0e12" stroke="#242c37" stroke-width="1.5"/>
+  <text x="34" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#929eae">MAPA DE LOS 9 MÓDULOS FUNCIONALES · AETHER v0.1.0</text>
+  <g transform="translate(34, 54)" font-family="Inter, system-ui, sans-serif">
+    <rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#36c2d6">01 · Identidad &amp; Sesiones</text><text x="16" y="44" font-size="11.5" fill="#929eae">Argon2id · JWT · HttpOnly · CSRF</text>
+    <g transform="translate(384,0)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#36c2d6">02 · Conversaciones &amp; SSE</text><text x="16" y="44" font-size="11.5" fill="#929eae">Streaming · Cancelación 15.4 ms</text></g>
+    <g transform="translate(768,0)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#36c2d6">03 · Modelos &amp; Proveedores</text><text x="16" y="44" font-size="11.5" fill="#929eae">Ollama · OpenAI · Anthropic · Gemini</text></g>
+
+    <g transform="translate(0,70)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#3dd68c">04 · Agentes Default-Deny</text><text x="16" y="44" font-size="11.5" fill="#929eae">6 tools seguras · prompt_version</text></g>
+    <g transform="translate(384,70)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#3dd68c">05 · Documentos Seguros</text><text x="16" y="44" font-size="11.5" fill="#929eae">PDF/DOCX/MD/TXT · anti-zip-bomb</text></g>
+    <g transform="translate(768,70)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#3dd68c">06 · RAG Híbrido (RRF)</text><text x="16" y="44" font-size="11.5" fill="#929eae">pgvector HNSW · Citas verificables</text></g>
+
+    <g transform="translate(0,140)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#f0b354">07 · Memoria Configurable</text><text x="16" y="44" font-size="11.5" fill="#929eae">Filtro en vivo · Borrado definitivo</text></g>
+    <g transform="translate(384,140)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#f0b354">08 · Espacios &amp; RBAC</text><text x="16" y="44" font-size="11.5" fill="#929eae">Aislamiento estricto por workspace_id</text></g>
+    <g transform="translate(768,140)"><rect width="364" height="58" rx="12" fill="#12171e" stroke="#242c37"/><text x="16" y="25" font-size="12" font-weight="700" fill="#f0b354">09 · Administración &amp; FinOps</text><text x="16" y="44" font-size="11.5" fill="#929eae">Cuotas 429 · audit_logs en UTC</text></g>
+  </g>
+</svg>

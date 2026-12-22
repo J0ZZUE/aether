@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from "react";
-import { NavLink } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
+import { NavLink, useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bot,
   Brain,
+  Command,
   Cpu,
   FileText,
   LogOut,
@@ -15,26 +16,49 @@ import {
 } from "lucide-react";
 import { apiFetch, type Workspace } from "../lib/api";
 import { useAppStore } from "../store/useAppStore";
+import { AetherLogo } from "./AetherLogo";
+import { CommandPalette } from "./CommandPalette";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Chat RAG", Icon: MessageSquare },
-  { to: "/documents", label: "Documentos", Icon: FileText },
-  { to: "/agents", label: "Agentes", Icon: Bot },
-  { to: "/providers", label: "Proveedores", Icon: Cpu },
-  { to: "/memory", label: "Memoria", Icon: Brain },
-  { to: "/admin", label: "Administración", Icon: Shield },
+  { to: "/", label: "Chat RAG", subtitle: "Conversaciones y citas verificables", Icon: MessageSquare },
+  { to: "/documents", label: "Documentos", subtitle: "Ingesta segura y fragmentos RRF", Icon: FileText },
+  { to: "/agents", label: "Agentes", subtitle: "Permisos default-deny y tool runner", Icon: Bot },
+  { to: "/providers", label: "Proveedores", subtitle: "Modelos locales y cloud cifrados", Icon: Cpu },
+  { to: "/memory", label: "Memoria", subtitle: "Contexto persistente editable", Icon: Brain },
+  { to: "/admin", label: "Administración", subtitle: "Cuotas FinOps y auditoría UTC", Icon: Shield },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { theme, toggleTheme, user, activeWorkspaceId, setActiveWorkspaceId, setSession } =
     useAppStore();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const [newWsName, setNewWsName] = useState("");
   const [showNewWs, setShowNewWs] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      } else if (e.key === "Escape") {
+        setPaletteOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const workspacesQuery = useQuery<Workspace[]>({
     queryKey: ["workspaces"],
     queryFn: () => apiFetch<Workspace[]>("/api/v1/workspaces"),
+  });
+
+  const healthQuery = useQuery<{ status: string; version: string }>({
+    queryKey: ["health-live"],
+    queryFn: () => apiFetch<{ status: string; version: string }>("/api/v1/health"),
+    refetchInterval: 30_000,
   });
 
   const workspaces = workspacesQuery.data || [];
@@ -42,6 +66,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (!activeWorkspaceId && workspaces[0]?.id) {
     setTimeout(() => setActiveWorkspaceId(workspaces[0].id), 0);
   }
+
+  const activeNav = NAV_ITEMS.find((item) => item.to === location.pathname) || NAV_ITEMS[0];
 
   const createWs = useMutation({
     mutationFn: (name: string) =>
@@ -67,6 +93,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   };
 
+  const initials = (user?.full_name || "A")
+    .split(" ")
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("");
+
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
       <aside
@@ -80,23 +112,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           className="px-5 py-4 flex items-center gap-3 border-b"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center font-semibold text-sm"
-            style={{ backgroundColor: "var(--accent)", color: "var(--accent-contrast)" }}
-          >
-            A
-          </div>
+          <AetherLogo size={32} />
           <div>
-            <p className="text-sm font-semibold leading-tight">Aether</p>
+            <p className="text-sm font-bold tracking-tight leading-tight">Aether</p>
             <p className="text-[11px]" style={{ color: "var(--text-secondary)" }}>
-              Ecosistema modular de IA
+              AI Observatory · v0.1
             </p>
           </div>
         </div>
 
         <div className="p-3 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="flex items-center justify-between mb-1.5 px-1">
-            <span className="text-[11px] font-medium" style={{ color: "var(--text-secondary)" }}>
+            <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
               Espacio activo
             </span>
             <button
@@ -113,12 +140,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-label="Seleccionar espacio de trabajo"
             value={currentWsId || ""}
             onChange={(e) => setActiveWorkspaceId(e.target.value)}
-            className="w-full rounded-lg border px-2.5 py-1.5 text-xs"
-            style={{
-              backgroundColor: "var(--bg-subtle)",
-              borderColor: "var(--border-subtle)",
-              color: "var(--text-primary)",
-            }}
+            className="aether-input w-full rounded-lg px-2.5 py-1.5 text-xs font-medium"
           >
             {workspaces.map((ws) => (
               <option key={ws.id} value={ws.id}>
@@ -139,17 +161,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 value={newWsName}
                 onChange={(e) => setNewWsName(e.target.value)}
                 placeholder="Nuevo espacio"
-                className="flex-1 min-w-0 rounded-lg border px-2 py-1 text-xs"
-                style={{
-                  backgroundColor: "var(--bg-canvas)",
-                  borderColor: "var(--border-subtle)",
-                }}
+                className="aether-input flex-1 min-w-0 rounded-lg px-2 py-1 text-xs"
               />
-              <button
-                type="submit"
-                className="px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer"
-                style={{ backgroundColor: "var(--accent)", color: "var(--accent-contrast)" }}
-              >
+              <button type="submit" className="aether-btn-primary px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer">
                 Crear
               </button>
             </form>
@@ -162,14 +176,24 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               end={to === "/"}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors"
+              className="relative flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all"
               style={({ isActive }) => ({
-                backgroundColor: isActive ? "var(--bg-subtle)" : "transparent",
+                backgroundColor: isActive ? "var(--accent-soft)" : "transparent",
                 color: isActive ? "var(--accent)" : "var(--text-secondary)",
               })}
             >
-              <Icon size={15} />
-              {label}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <span
+                      className="hidden md:block absolute left-0 top-2 bottom-2 w-[3px] rounded-full"
+                      style={{ backgroundColor: "var(--accent)" }}
+                    />
+                  )}
+                  <Icon size={15} />
+                  {label}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -178,9 +202,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           className="mt-auto hidden md:flex items-center justify-between p-3 border-t text-xs"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <span className="truncate" style={{ color: "var(--text-secondary)" }}>
-            {user?.full_name}
-          </span>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0"
+              style={{ backgroundColor: "var(--accent-soft)", color: "var(--accent)" }}
+            >
+              {initials}
+            </div>
+            <span className="truncate font-medium">{user?.full_name}</span>
+          </div>
           <button
             type="button"
             onClick={handleLogout}
@@ -195,40 +225,68 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex-1 flex flex-col min-w-0">
         <header
-          className="glass-bar sticky top-0 z-10 h-14 px-6 border-b flex items-center justify-between"
+          className="aether-glass sticky top-0 z-10 h-16 px-6 border-b flex items-center justify-between gap-4"
           style={{ borderColor: "var(--border-subtle)" }}
         >
-          <span className="text-xs font-medium" style={{ color: "var(--text-secondary)" }}>
-            {workspaces.find((w) => w.id === currentWsId)?.name || "Aether Workspace"}
-          </span>
-          <div className="flex items-center gap-2">
+          <div className="min-w-0">
+            <h1 className="text-sm font-bold tracking-tight truncate">{activeNav.label}</h1>
+            <p className="text-[11px] truncate" style={{ color: "var(--text-secondary)" }}>
+              {activeNav.subtitle}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border"
+              style={{
+                borderColor: "var(--border-subtle)",
+                color: healthQuery.isError ? "var(--status-warn)" : "var(--status-ok)",
+                backgroundColor: healthQuery.isError ? "var(--status-warn-soft)" : "var(--status-ok-soft)",
+              }}
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full aether-pulse"
+                style={{ backgroundColor: healthQuery.isError ? "var(--status-warn)" : "var(--status-ok)" }}
+              />
+              {healthQuery.isError ? "Degradado" : "API en línea"}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Abrir paleta de comandos"
+              className="aether-btn-ghost inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+            >
+              <Command size={12} />
+              <span className="hidden sm:inline">⌘K</span>
+            </button>
+
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "light" ? "Activar modo oscuro" : "Activar modo claro"}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer"
-              style={{
-                backgroundColor: "var(--bg-subtle)",
-                borderColor: "var(--border-subtle)",
-                color: "var(--text-primary)",
-              }}
+              className="aether-btn-ghost inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
             >
               {theme === "light" ? <Moon size={13} /> : <Sun size={13} />}
               {theme === "light" ? "Oscuro" : "Claro"}
             </button>
+
             <button
               type="button"
               onClick={handleLogout}
-              className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer"
-              style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
+              className="md:hidden aether-btn-ghost inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs cursor-pointer"
             >
               <LogOut size={13} />
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-6 max-w-6xl w-full mx-auto">{children}</main>
+        <main key={location.pathname} className="aether-enter flex-1 p-6 max-w-6xl w-full mx-auto">
+          {children}
+        </main>
       </div>
+
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }

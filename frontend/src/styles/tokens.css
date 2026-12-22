@@ -1,36 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f7f7f5;
+  --bg-canvas: #f6f6f3;
   --bg-surface: #ffffff;
-  --bg-subtle: #efefeb;
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --border-subtle: #e2e2dc;
-  --text-primary: #17191c;
-  --text-secondary: #5a6068;
-  --accent: #0e6f7c;
-  --accent-hover: #0a5863;
+  --bg-subtle: #ecece7;
+  --bg-elevated: #fafaf8;
+  --bg-glass: rgba(255, 255, 255, 0.8);
+  --border-subtle: #e2e2db;
+  --border-strong: #cfcfc5;
+  --text-primary: #14171a;
+  --text-secondary: #565d66;
+  --accent: #0b6b7a;
+  --accent-hover: #085663;
+  --accent-soft: rgba(11, 107, 122, 0.1);
   --accent-contrast: #ffffff;
-  --status-ok: #1b7f4b;
-  --status-warn: #a0660b;
+  --status-ok: #157a46;
+  --status-ok-soft: rgba(21, 122, 70, 0.1);
+  --status-warn: #b4690e;
+  --status-warn-soft: rgba(180, 105, 14, 0.1);
   --status-error: #b42318;
+  --status-error-soft: rgba(180, 35, 24, 0.1);
+  --shadow-card: 0 1px 2px rgba(20, 23, 26, 0.04), 0 8px 24px -16px rgba(20, 23, 26, 0.12);
+  --shadow-lift: 0 2px 6px rgba(20, 23, 26, 0.06), 0 16px 32px -18px rgba(11, 107, 122, 0.25);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #0f1114;
-  --bg-surface: #171a1f;
-  --bg-subtle: #20242b;
-  --bg-glass: rgba(23, 26, 31, 0.82);
-  --border-subtle: #2c313a;
-  --text-primary: #f1f3f5;
-  --text-secondary: #9aa3ae;
-  --accent: #3eb5c6;
-  --accent-hover: #5ac4d3;
-  --accent-contrast: #0b1214;
-  --status-ok: #46c381;
-  --status-warn: #e5a744;
-  --status-error: #f06a61;
+  --bg-canvas: #0b0e12;
+  --bg-surface: #12171e;
+  --bg-subtle: #1a212b;
+  --bg-elevated: #161c24;
+  --bg-glass: rgba(18, 23, 30, 0.78);
+  --border-subtle: #242c37;
+  --border-strong: #323d4c;
+  --text-primary: #eef2f6;
+  --text-secondary: #929eae;
+  --accent: #36c2d6;
+  --accent-hover: #52d0e2;
+  --accent-soft: rgba(54, 194, 214, 0.13);
+  --accent-contrast: #081216;
+  --status-ok: #3dd68c;
+  --status-ok-soft: rgba(61, 214, 140, 0.13);
+  --status-warn: #f0b354;
+  --status-warn-soft: rgba(240, 179, 84, 0.13);
+  --status-error: #f26d63;
+  --status-error-soft: rgba(242, 109, 99, 0.13);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -20px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 36px -18px rgba(54, 194, 214, 0.22);
   color-scheme: dark;
 }
 
@@ -46,10 +63,118 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.glass-bar {
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.font-mono,
+code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.aether-glass {
+  background-color: var(--bg-surface);
+}
+
+@supports (backdrop-filter: blur(16px)) {
+  .aether-glass {
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+
+.aether-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms var(--ease-spring), transform 180ms var(--ease-spring),
+    box-shadow 180ms var(--ease-spring);
+}
+
+.aether-card-hover:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
+}
+
+.aether-btn-primary {
+  background: linear-gradient(180deg, var(--accent-hover) 0%, var(--accent) 100%);
+  color: var(--accent-contrast);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  transition: transform 150ms var(--ease-spring), filter 150ms var(--ease-spring),
+    box-shadow 150ms var(--ease-spring);
+}
+
+.aether-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px -8px var(--accent);
+}
+
+.aether-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.aether-btn-ghost {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: background-color 150ms var(--ease-spring), border-color 150ms var(--ease-spring),
+    transform 150ms var(--ease-spring);
+}
+
+.aether-btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.aether-btn-ghost:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.aether-input {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 160ms var(--ease-spring), box-shadow 160ms var(--ease-spring);
+}
+
+.aether-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@keyframes aetherEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aether-enter {
+  animation: aetherEnter 260ms var(--ease-spring) both;
+}
+
+@keyframes aetherPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+}
+
+.aether-pulse {
+  animation: aetherPulse 2.2s ease-in-out infinite;
 }
 
 :focus-visible {
