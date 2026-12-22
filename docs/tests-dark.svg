@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Evidencia real de pruebas en Aether">
-  <rect width="1200" height="190" rx="18" fill="#0f1114" stroke="#2c313a" stroke-width="1.5"/>
-  <text x="36" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#9aa3ae">EVIDENCIA REAL DE EJECUCIÓN · ALL SUITES PASSING</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="195" viewBox="0 0 1280 195" role="img" aria-label="Verified Execution Evidence">
+  <rect width="1280" height="195" rx="20" fill="#0B0E12" stroke="#242C37" stroke-width="1.5"/>
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#929EAE">VERIFIED EXECUTION EVIDENCE · ALL SUITES PASSING</text>
   <g transform="translate(36, 58)">
-    <rect width="268" height="104" rx="14" fill="#171a1f" stroke="#2c313a"/>
-    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#46c381">PILOTO 3.5 (OLLAMA)</text>
-    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f1f3f5">15.4 ms</text>
-    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">Cancelación Pub/Sub (SLO &lt; 500 ms)</text>
+    <rect width="286" height="106" rx="14" fill="#12171E" stroke="#242C37"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3DD68C">STREAM CANCEL (VALKEY)</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#EEF2F6">15.4 ms</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#929EAE">Pub/Sub cancel (SLO &lt; 500 ms)</text>
   </g>
-  <g transform="translate(322, 58)">
-    <rect width="268" height="104" rx="14" fill="#171a1f" stroke="#2c313a"/>
-    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#46c381">LIVE DOCKER E2E</text>
-    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f1f3f5">12 / 12</text>
-    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">p95 = 5.6 ms · reinicio persistente</text>
+  <g transform="translate(343, 58)">
+    <rect width="286" height="106" rx="14" fill="#12171E" stroke="#242C37"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#3DD68C">LIVE DOCKER E2E</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#EEF2F6">12 / 12</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#929EAE">p95 = 5.6 ms · restart persistence</text>
   </g>
-  <g transform="translate(608, 58)">
-    <rect width="268" height="104" rx="14" fill="#171a1f" stroke="#2c313a"/>
-    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#3eb5c6">BACKEND PYTEST &amp; MYPY</text>
-    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f1f3f5">22 / 22</text>
-    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">ruff limpio · 65 archivos strict</text>
+  <g transform="translate(650, 58)">
+    <rect width="286" height="106" rx="14" fill="#12171E" stroke="#242C37"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#36C2D6">BACKEND PYTEST &amp; MYPY</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#EEF2F6">22 / 22</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#929EAE">ruff clean · strict typing</text>
   </g>
-  <g transform="translate(894, 58)">
-    <rect width="270" height="104" rx="14" fill="#171a1f" stroke="#2c313a"/>
-    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#3eb5c6">FRONTEND &amp; PLAYWRIGHT</text>
-    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#f1f3f5">10 PNG 2×</text>
-    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">Vitest 2/2 · tsc 0 · 2880×1800</text>
+  <g transform="translate(957, 58)">
+    <rect width="287" height="106" rx="14" fill="#12171E" stroke="#242C37"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#36C2D6">FRONTEND &amp; RETINA 2×</text>
+    <text x="20" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#EEF2F6">10 PNG 2×</text>
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#929EAE">Vitest 2/2 · tsc 0 · 2880×1800</text>
   </g>
 </svg>

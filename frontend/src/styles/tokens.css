@@ -53,6 +53,44 @@
 
 * {
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.aether-auth-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 18% 18%, rgba(11, 107, 122, 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 84% 82%, rgba(21, 122, 70, 0.06), transparent 60%),
+    radial-gradient(rgba(20, 23, 26, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+[data-theme="dark"] .aether-auth-backdrop {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 18% 18%, rgba(54, 194, 214, 0.12), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 84% 82%, rgba(61, 214, 140, 0.08), transparent 60%),
+    radial-gradient(rgba(238, 242, 246, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.aether-overlay-backdrop {
+  background-color: rgba(5, 8, 12, 0.62);
+}
+
+@supports (backdrop-filter: blur(6px)) {
+  .aether-overlay-backdrop {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+}
+
+.aether-palette-input:focus-visible {
+  outline: none;
+}
+
+.aether-palette-header:focus-within {
+  border-bottom-color: var(--accent) !important;
 }
 
 body {

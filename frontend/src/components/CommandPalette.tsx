@@ -52,7 +52,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[14vh] px-4 aether-overlay-backdrop"
       style={{ backgroundColor: "rgba(5, 8, 12, 0.55)" }}
       onClick={onClose}
     >
@@ -64,7 +64,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         style={{ borderColor: "var(--border-strong)", boxShadow: "var(--shadow-lift)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+        <div className="aether-palette-header flex items-center gap-3 px-4 py-3 border-b transition-colors" style={{ borderColor: "var(--border-subtle)" }}>
           <Search size={16} style={{ color: "var(--accent)" }} />
           <input
             autoFocus
@@ -72,7 +72,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar pestaña o acción…"
-            className="flex-1 bg-transparent text-sm outline-none"
+            className="aether-palette-input flex-1 bg-transparent text-sm outline-none"
             style={{ color: "var(--text-primary)" }}
           />
           <kbd

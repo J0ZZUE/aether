@@ -4,13 +4,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bot,
   Brain,
-  Command,
   Cpu,
   FileText,
   LogOut,
   MessageSquare,
   Moon,
   Plus,
+  Search,
   Shield,
   Sun,
 } from "lucide-react";
@@ -116,7 +116,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div>
             <p className="text-sm font-bold tracking-tight leading-tight">Aether</p>
             <p className="text-[11px]" style={{ color: "var(--text-secondary)" }}>
-              AI Observatory · v0.1
+              AI Observatory · v{healthQuery.data?.version || "0.2.0"}
             </p>
           </div>
         </div>
@@ -255,10 +255,22 @@ export function AppShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Abrir paleta de comandos"
-              className="aether-btn-ghost inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+              className="aether-btn-ghost inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
             >
-              <Command size={12} />
-              <span className="hidden sm:inline">⌘K</span>
+              <Search size={13} style={{ color: "var(--text-secondary)" }} />
+              <span className="hidden sm:inline text-xs" style={{ color: "var(--text-secondary)" }}>
+                Comandos
+              </span>
+              <kbd
+                className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono border leading-none"
+                style={{
+                  borderColor: "var(--border-subtle)",
+                  backgroundColor: "var(--bg-canvas)",
+                  color: "var(--text-secondary)",
+                }}
+              >
+                ⌘K
+              </kbd>
             </button>
 
             <button

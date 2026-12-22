@@ -55,7 +55,7 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col aether-auth-backdrop">
       <header className="flex items-center justify-between px-6 py-4 max-w-6xl w-full mx-auto">
         <div className="flex items-center gap-2.5">
           <AetherLogo size={32} />
@@ -89,7 +89,7 @@ export function AuthPage() {
               }}
             >
               <Sparkles size={13} />
-              Tier 1 · Arquitectura verificada
+              Observatorio IA · v0.2.0 · Zero-Trust
             </div>
             <h2 className="text-4xl font-extrabold tracking-tight leading-[1.12]">
               Inteligencia artificial modular,{" "}

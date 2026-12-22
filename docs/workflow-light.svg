@@ -1,31 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="185" viewBox="0 0 1200 185" role="img" aria-label="Flujo de ejecución en 4 etapas de Aether">
-  <rect width="1200" height="185" rx="18" fill="#f7f7f5" stroke="#e2e2dc" stroke-width="1.5"/>
-  <text x="36" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#5a6068">FLUJO DE EJECUCIÓN DE EXTREMO A EXTREMO</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="195" viewBox="0 0 1280 195" role="img" aria-label="Aether 4-Stage Execution Workflow">
+  <defs>
+    <marker id="arrCyanL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0B6B7A"/>
+    </marker>
+    <marker id="arrGreenL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#157A46"/>
+    </marker>
+    <marker id="arrAmberL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B4690E"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="195" rx="20" fill="#F6F6F3" stroke="#E2E2DB" stroke-width="1.5"/>
+  <text x="36" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#565D66">END-TO-END EXECUTION WORKFLOW</text>
   <g transform="translate(36, 56)">
-    <rect width="252" height="98" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
-    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0e6f7c">01 · IDENTIDAD &amp; CUOTAS</text>
-    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17191c">Cookies HttpOnly + CSRF</text>
-    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">RBAC por workspace · FinOps 429</text>
+    <rect width="276" height="106" rx="14" fill="#FFFFFF" stroke="#E2E2DB"/>
+    <text x="18" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0B6B7A">01 · IDENTITY &amp; QUOTAS</text>
+    <text x="18" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#14171A">HttpOnly + CSRF</text>
+    <text x="18" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#565D66">Workspace RBAC · FinOps 429</text>
   </g>
-  <path d="M294 105 L318 105" stroke="#0e6f7c" stroke-width="2"/>
-  <g transform="translate(324, 56)">
-    <rect width="252" height="98" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
-    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0e6f7c">02 · RAG HÍBRIDO (RRF)</text>
-    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17191c">pgvector HNSW + Léxico</text>
-    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">Contexto marcado untrusted="true"</text>
+  <line x1="312" y1="109" x2="342" y2="109" stroke="#0B6B7A" stroke-width="2" marker-end="url(#arrCyanL)"/>
+  <g transform="translate(346, 56)">
+    <rect width="276" height="106" rx="14" fill="#FFFFFF" stroke="#E2E2DB"/>
+    <text x="18" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#0B6B7A">02 · HYBRID RAG (RRF)</text>
+    <text x="18" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#14171A">pgvector HNSW + Lexical</text>
+    <text x="18" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#565D66">Wrapped untrusted="true"</text>
   </g>
-  <path d="M582 105 L606 105" stroke="#0e6f7c" stroke-width="2"/>
-  <g transform="translate(612, 56)">
-    <rect width="252" height="98" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
-    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1b7f4b">03 · ORQUESTADOR</text>
-    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17191c">Agentes Default-Deny</text>
-    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">Ollama / OpenAI / Anthropic / Gemini</text>
+  <line x1="622" y1="109" x2="652" y2="109" stroke="#157A46" stroke-width="2" marker-end="url(#arrGreenL)"/>
+  <g transform="translate(656, 56)">
+    <rect width="276" height="106" rx="14" fill="#FFFFFF" stroke="#E2E2DB"/>
+    <text x="18" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#157A46">03 · ORCHESTRATOR</text>
+    <text x="18" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#14171A">Default-Deny Agents</text>
+    <text x="18" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#565D66">Ollama / OpenAI / Anthropic / Gemini</text>
   </g>
-  <path d="M870 105 L894 105" stroke="#1b7f4b" stroke-width="2"/>
-  <g transform="translate(900, 56)">
-    <rect width="264" height="98" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
-    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#a0660b">04 · STREAMING &amp; AUDIT</text>
-    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17191c">SSE + Cancelación Pub/Sub</text>
-    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">Citas verificadas · UTC audit_logs</text>
+  <line x1="932" y1="109" x2="962" y2="109" stroke="#B4690E" stroke-width="2" marker-end="url(#arrAmberL)"/>
+  <g transform="translate(966, 56)">
+    <rect width="278" height="106" rx="14" fill="#FFFFFF" stroke="#E2E2DB"/>
+    <text x="18" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#B4690E">04 · SSE &amp; AUDIT</text>
+    <text x="18" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#14171A">Stream + Pub/Sub Cancel</text>
+    <text x="18" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#565D66">Verified citations · UTC audit</text>
   </g>
 </svg>

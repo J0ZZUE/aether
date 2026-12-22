@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Aether — Modular AI Observatory Social Preview">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0E12" />
+      <stop offset="55%" stop-color="#10161E" />
+      <stop offset="100%" stop-color="#070A0D" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="80%" cy="24%" r="52%">
+      <stop offset="0%" stop-color="#36C2D6" stop-opacity="0.26" />
+      <stop offset="60%" stop-color="#36C2D6" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0B0E12" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="86%" r="48%">
+      <stop offset="0%" stop-color="#3DD68C" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0B0E12" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#EEF2F6" fill-opacity="0.065" />
+    </pattern>
+    <filter id="sh" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)" />
+  <rect width="1280" height="640" fill="url(#dots)" />
+  <rect width="1280" height="640" fill="url(#glow1)" />
+  <rect width="1280" height="640" fill="url(#glow2)" />
+
+  <!-- Top Eyebrow -->
+  <g transform="translate(76, 86)">
+    <rect width="64" height="64" rx="16" fill="#36C2D6" />
+    <path d="M32 12L49.5 45H40.8L32 27.5L23.2 45H14.5L32 12Z" fill="#081216" />
+    <circle cx="32" cy="41.5" r="4.6" fill="#081216" opacity="0.9" />
+    <text x="84" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="2.4" fill="#36C2D6">GITHUB.COM/J0ZZUE/AETHER</text>
+    <text x="84" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" fill="#929EAE">AI Observatory · v0.2.0 · Zero-Trust</text>
+  </g>
+
+  <!-- Left Title -->
+  <g transform="translate(76, 250)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="92" font-weight="800" letter-spacing="-3" fill="#EEF2F6">Aether</text>
+    <text x="0" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="500" fill="#CBD5E1">Modular AI Platform with</text>
+    <text x="0" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="26" font-weight="500" fill="#36C2D6">Verifiable Hybrid RAG &amp; Default-Deny Agents</text>
+  </g>
+
+  <!-- Bottom Metrics Row -->
+  <g transform="translate(76, 466)">
+    <rect width="166" height="86" rx="16" fill="#12171E" stroke="#242C37" />
+    <text x="20" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#3DD68C">STREAM CANCEL</text>
+    <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#EEF2F6">15.4 ms</text>
+
+    <g transform="translate(184, 0)">
+      <rect width="166" height="86" rx="16" fill="#12171E" stroke="#242C37" />
+      <text x="20" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#36C2D6">API LATENCY p95</text>
+      <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#EEF2F6">5.6 ms</text>
+    </g>
+
+    <g transform="translate(368, 0)">
+      <rect width="166" height="86" rx="16" fill="#12171E" stroke="#242C37" />
+      <text x="20" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#F0B354">QUEUE / CACHE</text>
+      <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800" fill="#EEF2F6">Valkey 8</text>
+    </g>
+  </g>
+
+  <!-- Right Card -->
+  <g transform="translate(720, 146)" filter="url(#sh)">
+    <rect width="484" height="398" rx="22" fill="#12171E" stroke="#323D4C" stroke-width="1.5" />
+    <circle cx="32" cy="36" r="5" fill="#3DD68C" />
+    <text x="50" y="41" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" fill="#929EAE">POST /api/v1/runs/stream · SSE</text>
+    <line x1="0" y1="66" x2="484" y2="66" stroke="#242C37" />
+
+    <text x="32" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#EEF2F6">Verified RAG Citations (RRF k=60)</text>
+
+    <rect x="32" y="128" width="420" height="72" rx="14" fill="#161C24" stroke="#242C37" />
+    <text x="52" y="158" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" font-weight="700" fill="#36C2D6">[1] architecture-aether.md</text>
+    <text x="392" y="158" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#929EAE">p.1</text>
+    <text x="52" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#929EAE">pgvector HNSW + FastAPI modular + Valkey BSD-3</text>
+
+    <rect x="32" y="216" width="420" height="72" rx="14" fill="#161C24" stroke="#242C37" />
+    <text x="52" y="246" font-family="'SFMono-Regular', Consolas, monospace" font-size="14" font-weight="700" fill="#36C2D6">[2] security-policy.docx</text>
+    <text x="392" y="246" font-family="'SFMono-Regular', Consolas, monospace" font-size="12" fill="#929EAE">p.1</text>
+    <text x="52" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#929EAE">Argon2id · HttpOnly · CSRF · AES-256-GCM · SSRF</text>
+
+    <rect x="32" y="314" width="128" height="34" rx="17" fill="#36C2D6" fill-opacity="0.14" stroke="#36C2D6" stroke-opacity="0.45" />
+    <text x="96" y="336" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#36C2D6">Python 3.12+</text>
+    <rect x="172" y="314" width="110" height="34" rx="17" fill="#3DD68C" fill-opacity="0.14" stroke="#3DD68C" stroke-opacity="0.45" />
+    <text x="227" y="336" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#3DD68C">React 19</text>
+    <rect x="294" y="314" width="158" height="34" rx="17" fill="#F0B354" fill-opacity="0.14" stroke="#F0B354" stroke-opacity="0.45" />
+    <text x="373" y="336" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#F0B354">OWASP LLM Top 10</text>
+  </g>
+</svg>
