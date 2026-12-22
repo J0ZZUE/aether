@@ -22,16 +22,32 @@ Plataforma modular de IA orientada a **uso real**: modelos locales (**Ollama**) 
 | **8. Espacios** | Proyectos, carpetas, colecciones y matriz RBAC (`workspace_admin`, `member`, `viewer`). |
 | **9. Administración** | Cuotas FinOps (`429` RFC 9457), resumen de consumo y `audit_logs` en UTC. |
 
+## Capturas reales (Retina 2× · `2880×1800`)
+
+### Acceso y Onboarding (Claro / Oscuro)
+| Modo claro | Modo oscuro |
+| :---: | :---: |
+| ![Aether Login claro](./docs/screenshots/01-auth-light.png) | ![Aether Login oscuro](./docs/screenshots/02-auth-dark.png) |
+
+### Galería de módulos (2×3)
+| Chat RAG (Oscuro) | Chat RAG (Claro) | Documentos (Claro) |
+| :---: | :---: | :---: |
+| ![Chat RAG oscuro](./docs/screenshots/03-chat-rag-dark.png) | ![Chat RAG claro](./docs/screenshots/04-chat-rag-light.png) | ![Documentos](./docs/screenshots/05-documents-light.png) |
+| **Agentes (Oscuro)** | **Proveedores (Claro)** | **Administración (Oscuro)** |
+| ![Agentes](./docs/screenshots/06-agents-dark.png) | ![Proveedores](./docs/screenshots/07-providers-light.png) | ![Administración](./docs/screenshots/08-admin-dark.png) |
+
 ## Evidencia de verificación (`v0.1.0`)
 
 | Suite / Control | Estado | Resultado |
 | :--- | :---: | :--- |
+| Stack vivo Docker Compose + Alembic (`PostgreSQL 16 + pgvector`) | **`PASÓ`** | `0003_agents_chat_memory_admin (head)` |
+| E2E real + persistencia tras `docker restart aether-api` | **`PASÓ`** | `2/2` mensajes íntegros, **p95 = `5.6 ms`** (SLO `< 250 ms`) |
+| Seguridad en vivo (`SEC-03`, `SEC-04`, `SEC-05`, `SEC-06`, `SEC-07`) | **`PASÓ`** | CSRF `403`, SSRF `422`, `zip-bomb` `422`, tool denied `403`, claves cifradas |
+| Playwright E2E visual (`1440×900 @2x`) | **`PASÓ`** | `8` capturas PNG sin pérdida (`2880×1800`) |
 | Piloto Técnico **Compuerta 3.5** (`P1` Ollama + `P2` Docs/`pgvector`) | **`PASÓ`** | `cancel_latency = 15.4 ms`, `zip-bomb` bloqueado, `HNSW + RRF` aislado |
-| Backend `pytest` | **`PASÓ`** | `21 passed` (auth, CSRF, aislamiento, SSRF, `zip-bomb`, agentes, SSE, cuotas) |
+| Backend `pytest` | **`PASÓ`** | `21 passed` |
 | Backend `ruff` & `mypy --strict` | **`PASÓ`** | `All checks passed!`, `no issues found in 63 source files` |
-| Frontend `tsc --noEmit` & `vite build` | **`PASÓ`** | Sin errores de tipo; bundle compilado |
-| Frontend `vitest run` | **`PASÓ`** | `2 passed` (Login/Registro, modo oscuro y 8 estados operativos) |
-| `docker compose config` | **`PASÓ`** | Topología validada con redes aisladas |
+| Frontend `tsc --noEmit`, `vitest run` & `vite build` | **`PASÓ`** | Sin errores de tipo; `2 passed`; bundle compilado |
 
 ## Arranque rápido (local)
 

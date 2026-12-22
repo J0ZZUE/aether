@@ -22,16 +22,31 @@ Modular AI platform engineered for **real-world usage**: local models (**Ollama*
 | **8. Workspaces** | Projects, folders, collections, and RBAC matrix (`workspace_admin`, `member`, `viewer`). |
 | **9. Administration** | FinOps quotas (`429` RFC 9457), usage summary, and UTC `audit_logs`. |
 
+## Real Screenshots (Retina 2× · `2880×1800`)
+
+### Auth & Onboarding (Light / Dark)
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![Aether Login Light](./docs/screenshots/01-auth-light.png) | ![Aether Login Dark](./docs/screenshots/02-auth-dark.png) |
+
+### Module Gallery (2×3)
+| Chat RAG (Dark) | Chat RAG (Light) | Documents (Light) |
+| :---: | :---: | :---: |
+| ![Chat RAG Dark](./docs/screenshots/03-chat-rag-dark.png) | ![Chat RAG Light](./docs/screenshots/04-chat-rag-light.png) | ![Documents](./docs/screenshots/05-documents-light.png) |
+| **Agents (Dark)** | **Providers (Light)** | **Administration (Dark)** |
+| ![Agents](./docs/screenshots/06-agents-dark.png) | ![Providers](./docs/screenshots/07-providers-light.png) | ![Administration](./docs/screenshots/08-admin-dark.png) |
+
 ## Verification Evidence (`v0.1.0`)
 
 | Suite / Control | Status | Result |
 | :--- | :---: | :--- |
+| Live Docker Compose + Alembic (`PostgreSQL 16 + pgvector`) | **`PASSED`** | `0003_agents_chat_memory_admin (head)` |
+| Live E2E + persistence after `docker restart aether-api` | **`PASSED`** | `2/2` messages preserved, **p95 = `5.6 ms`** (SLO `< 250 ms`) |
+| Live Security (`SEC-03`, `SEC-04`, `SEC-05`, `SEC-06`, `SEC-07`) | **`PASSED`** | CSRF `403`, SSRF `422`, `zip-bomb` `422`, tool denied `403`, encrypted keys |
+| Playwright visual E2E (`1440×900 @2x`) | **`PASSED`** | `8` lossless PNG screenshots (`2880×1800`) |
 | Technical Pilot **Gate 3.5** (`P1` Ollama + `P2` Docs/`pgvector`) | **`PASSED`** | `cancel_latency = 15.4 ms`, `zip-bomb` blocked, isolated `HNSW + RRF` |
-| Backend `pytest` | **`PASSED`** | `21 passed` (auth, CSRF, isolation, SSRF, `zip-bomb`, agents, SSE, quotas) |
-| Backend `ruff` & `mypy --strict` | **`PASSED`** | `All checks passed!`, `no issues found in 63 source files` |
-| Frontend `tsc --noEmit` & `vite build` | **`PASSED`** | Zero type errors; production bundle built |
-| Frontend `vitest run` | **`PASSED`** | `2 passed` (Login/Register, dark theme, and all 8 operational states) |
-| `docker compose config` | **`PASSED`** | Validated segmented network topology |
+| Backend `pytest`, `ruff` & `mypy --strict` | **`PASSED`** | `21 passed`, `All checks passed!`, `63 source files` clean |
+| Frontend `tsc --noEmit`, `vitest run` & `vite build` | **`PASSED`** | Zero type errors; `2 passed`; production bundle built |
 
 ## Quick Start (local)
 
