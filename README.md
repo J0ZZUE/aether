@@ -19,7 +19,8 @@
     <img src="https://img.shields.io/badge/Valkey-8%20(BSD--3)-38BDF8?style=flat-square" alt="Valkey 8 BSD-3" />
     <img src="https://img.shields.io/badge/React-19-2563EB?style=flat-square&logo=react&logoColor=white" alt="React 19" />
     <img src="https://img.shields.io/badge/Ollama-Apache--2.0%20Models-111827?style=flat-square" alt="Ollama Apache-2.0 Models" />
-    <img src="https://img.shields.io/badge/Backend%20Tests-21%2F21%20passing-10B981?style=flat-square" alt="Backend tests passing" />
+    <a href="https://github.com/J0ZZUE/aether/actions/workflows/ci.yml"><img src="https://github.com/J0ZZUE/aether/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <img src="https://img.shields.io/badge/Backend%20Tests-22%2F22%20passing-10B981?style=flat-square" alt="Backend tests passing" />
     <img src="https://img.shields.io/badge/Live%20E2E-12%2F12%20passing-10B981?style=flat-square" alt="Live E2E passing" />
     <img src="https://img.shields.io/badge/Vitest-2%2F2%20passing-10B981?style=flat-square" alt="Vitest passing" />
     <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" alt="MIT License" />
@@ -199,7 +200,7 @@ Capturas reales **Retina `2×` (`2880×1800`)** tomadas con **Playwright (Chromi
 | **Stack vivo Docker Compose + Alembic** | `PASÓ` | Migración real en **PostgreSQL 16 + `pgvector`** (`0003_agents_chat_memory_admin (head)`). |
 | **E2E real + persistencia tras reinicio** | `PASÓ` | `12/12` checks en verde; `2/2` mensajes preservados tras `docker restart aether-api`. |
 | **Rendimiento en vivo (`/api/v1/workspaces`)** | `PASÓ` | `avg = 4.4 ms`, **`p95 = 5.6 ms`** (SLO `< 250 ms`). |
-| **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASÓ` | **`21/21` tests**, `All checks passed!`, `63` archivos sin errores de tipo. |
+| **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASÓ` | **`22/22` tests**, `All checks passed!`, `65` archivos sin errores de tipo. |
 | **Frontend (`tsc`, `vitest`, `vite build`)** | `PASÓ` | `0` errores TypeScript, **`2/2` tests** Vitest, bundle de producción compilado. |
 | **Playwright E2E visual (`1440×900 @2x`)** | `PASÓ` | **`10` capturas PNG sin pérdida (`2880×1800`)** incluyendo citas RAG, chunks, `403` y `⌘K`. |
 
@@ -302,6 +303,14 @@ aether/
 </details>
 
 ---
+
+## Roadmap
+
+| Versión | Estado | Hitos principales |
+| :--- | :---: | :--- |
+| **`v0.1.0`** | Completado | 9 módulos funcionales, Compuertas 1–3.5, Docker Compose, 16 SVGs y 10 capturas Retina 2×. |
+| **`v0.2.0`** | Completado | Orquestador real con `CircuitBreaker`, `/metrics` Prometheus, Markdown + Copiar, citas inline `[1]`, **Run Trace Inspector**, CRUD/Export `.md` y plantillas OSS. |
+| **`v1.0.0`** | Próximo | Vectorización nativa `pgvector` en worker ARQ, evaluación RAG automatizada y despliegue cloud de referencia con Terraform. |
 
 ## Desarrollo local
 

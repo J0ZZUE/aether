@@ -13,6 +13,7 @@ from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
+from app.core.metrics import HTTP_REQUESTS, metrics_response
 
 
 def create_app() -> FastAPI:
@@ -42,7 +43,12 @@ def create_app() -> FastAPI:
         request.state.request_id = req_id
         response = await call_next(request)
         response.headers["X-Request-ID"] = req_id
+        HTTP_REQUESTS.labels(method=request.method, status=str(response.status_code)).inc()
         return response
+
+    @app.get("/metrics", include_in_schema=False)
+    async def prometheus_metrics() -> Response:
+        return metrics_response()
 
     register_exception_handlers(app)
     app.include_router(api_v1_router, prefix=settings.api_v1_prefix)

@@ -3,6 +3,14 @@
 Todos los cambios notables de **Aether** se documentarán en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.2.0] — 2026-12-22
+
+### Added
+- **Orquestador real (`orchestrator.py`):** conexión a adaptadores con `CircuitBreaker`, *fallback* automático a Ollama y degradación controlada en Markdown con citas inline `[1]`.
+- **Observabilidad:** endpoint real `GET /metrics` (Prometheus) y `GET /conversations/{id}/runs` (**Run Trace Inspector**).
+- **UX Pro en Chat:** renderizado Markdown seguro + bloques de código con botón **Copiar**, citas inline clicables, selector de Proveedor/Agente, exportación `.md`, pestañas `Citas | Trazas` y eliminación de conversaciones.
+- **Comunidad Open Source:** `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, plantillas de Issue/PR, badge real de CI y Roadmap público en ambos READMEs.
+
 ## [0.1.0] — 2026-12-22
 
 ### Added

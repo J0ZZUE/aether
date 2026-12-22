@@ -16,8 +16,8 @@
   <g transform="translate(608, 58)">
     <rect width="268" height="104" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
     <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0e6f7c">BACKEND PYTEST &amp; MYPY</text>
-    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#17191c">21 / 21</text>
-    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">ruff limpio · 63 archivos strict</text>
+    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#17191c">22 / 22</text>
+    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">ruff limpio · 65 archivos strict</text>
   </g>
   <g transform="translate(894, 58)">
     <rect width="270" height="104" rx="14" fill="#ffffff" stroke="#e2e2dc"/>

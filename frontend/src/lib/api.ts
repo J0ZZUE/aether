@@ -129,6 +129,25 @@ export interface UsageSummary {
   total_cost_usd: number;
 }
 
+export interface RunTrace {
+  id: string;
+  model_name: string;
+  provider_kind: string;
+  status: string;
+  tokens_in: number;
+  tokens_out: number;
+  cost_usd: number;
+  latency_ms: number;
+  created_at: string;
+  citations: Array<{
+    chunk_id: string;
+    document_id: string;
+    page_number: number | null;
+    excerpt: string;
+    score: number;
+  }>;
+}
+
 export interface AuditLog {
   id: string;
   action: string;
@@ -215,7 +234,13 @@ export interface StreamCallbacks {
 
 export async function streamRunSSE(
   workspaceId: string,
-  payload: { conversation_id: string; prompt: string; use_rag: boolean },
+  payload: {
+    conversation_id: string;
+    prompt: string;
+    use_rag: boolean;
+    provider_id?: string | null;
+    agent_id?: string | null;
+  },
   callbacks: StreamCallbacks,
   signal: AbortSignal
 ): Promise<void> {

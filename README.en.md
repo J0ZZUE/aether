@@ -19,7 +19,8 @@
     <img src="https://img.shields.io/badge/Valkey-8%20(BSD--3)-38BDF8?style=flat-square" alt="Valkey 8 BSD-3" />
     <img src="https://img.shields.io/badge/React-19-2563EB?style=flat-square&logo=react&logoColor=white" alt="React 19" />
     <img src="https://img.shields.io/badge/Ollama-Apache--2.0%20Models-111827?style=flat-square" alt="Ollama Apache-2.0 Models" />
-    <img src="https://img.shields.io/badge/Backend%20Tests-21%2F21%20passing-10B981?style=flat-square" alt="Backend tests passing" />
+    <a href="https://github.com/J0ZZUE/aether/actions/workflows/ci.yml"><img src="https://github.com/J0ZZUE/aether/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+    <img src="https://img.shields.io/badge/Backend%20Tests-22%2F22%20passing-10B981?style=flat-square" alt="Backend tests passing" />
     <img src="https://img.shields.io/badge/Live%20E2E-12%2F12%20passing-10B981?style=flat-square" alt="Live E2E passing" />
     <img src="https://img.shields.io/badge/Vitest-2%2F2%20passing-10B981?style=flat-square" alt="Vitest passing" />
     <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" alt="MIT License" />
@@ -156,7 +157,7 @@ Real **Retina `2×` (`2880×1800`)** screenshots captured with **Playwright (Chr
 | **Live Docker Compose + Alembic** | `PASSED` | Migrated on **PostgreSQL 16 + `pgvector`** (`0003_agents_chat_memory_admin (head)`). |
 | **Live E2E + restart persistence** | `PASSED` | `12/12` checks green; `2/2` messages preserved after `docker restart aether-api`. |
 | **Live performance (`/api/v1/workspaces`)** | `PASSED` | `avg = 4.4 ms`, **`p95 = 5.6 ms`** (SLO `< 250 ms`). |
-| **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASSED` | **`21/21` tests**, `All checks passed!`, `63` source files clean. |
+| **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASSED` | **`22/22` tests**, `All checks passed!`, `65` source files clean. |
 | **Frontend (`tsc`, `vitest`, `vite build`)** | `PASSED` | `0` TypeScript errors, **`2/2` Vitest tests**, production bundle built. |
 | **Playwright visual E2E (`1440×900 @2x`)** | `PASSED` | **`10` lossless PNG screenshots (`2880×1800`)** including RAG citations, chunks, `403`, and `⌘K`. |
 
@@ -207,6 +208,14 @@ Real **Retina `2×` (`2880×1800`)** screenshots captured with **Playwright (Chr
     <img alt="Aether color tokens" src="docs/palette-dark.svg" width="100%" />
   </picture>
 </p>
+
+## Roadmap
+
+| Version | Status | Key Milestones |
+| :--- | :---: | :--- |
+| **`v0.1.0`** | Completed | 9 functional modules, Gates 1–3.5, Docker Compose, 16 SVGs, and 10 Retina 2× screenshots. |
+| **`v0.2.0`** | Completed | Real orchestrator with `CircuitBreaker`, Prometheus `/metrics`, Markdown + Copy, inline `[1]` citations, **Run Trace Inspector**, chat CRUD/MD export & OSS templates. |
+| **`v1.0.0`** | Next | Native `pgvector` embeddings in ARQ worker, automated RAG evaluation, and Terraform cloud reference deployment. |
 
 ## Local Development
 
