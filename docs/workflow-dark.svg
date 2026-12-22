@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="185" viewBox="0 0 1200 185" role="img" aria-label="Flujo de ejecución en 4 etapas de Aether">
+  <rect width="1200" height="185" rx="18" fill="#0f1114" stroke="#2c313a" stroke-width="1.5"/>
+  <text x="36" y="36" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#9aa3ae">FLUJO DE EJECUCIÓN DE EXTREMO A EXTREMO</text>
+  <g transform="translate(36, 56)">
+    <rect width="252" height="98" rx="14" fill="#171a1f" stroke="#2c313a"/>
+    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3eb5c6">01 · IDENTIDAD &amp; CUOTAS</text>
+    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#f1f3f5">Cookies HttpOnly + CSRF</text>
+    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">RBAC por workspace · FinOps 429</text>
+  </g>
+  <path d="M294 105 L318 105" stroke="#3eb5c6" stroke-width="2" marker-end="url(#arrD)"/>
+  <g transform="translate(324, 56)">
+    <rect width="252" height="98" rx="14" fill="#171a1f" stroke="#2c313a"/>
+    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#3eb5c6">02 · RAG HÍBRIDO (RRF)</text>
+    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#f1f3f5">pgvector HNSW + Léxico</text>
+    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">Contexto marcado untrusted="true"</text>
+  </g>
+  <path d="M582 105 L606 105" stroke="#3eb5c6" stroke-width="2"/>
+  <g transform="translate(612, 56)">
+    <rect width="252" height="98" rx="14" fill="#171a1f" stroke="#2c313a"/>
+    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#46c381">03 · ORQUESTADOR</text>
+    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#f1f3f5">Agentes Default-Deny</text>
+    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">Ollama / OpenAI / Anthropic / Gemini</text>
+  </g>
+  <path d="M870 105 L894 105" stroke="#46c381" stroke-width="2"/>
+  <g transform="translate(900, 56)">
+    <rect width="264" height="98" rx="14" fill="#171a1f" stroke="#2c313a"/>
+    <text x="18" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#e5a744">04 · STREAMING &amp; AUDIT</text>
+    <text x="18" y="56" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#f1f3f5">SSE + Cancelación Pub/Sub</text>
+    <text x="18" y="78" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#9aa3ae">Citas verificadas · UTC audit_logs</text>
+  </g>
+</svg>

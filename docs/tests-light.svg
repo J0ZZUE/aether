@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Evidencia real de pruebas en Aether">
+  <rect width="1200" height="190" rx="18" fill="#f7f7f5" stroke="#e2e2dc" stroke-width="1.5"/>
+  <text x="36" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#5a6068">EVIDENCIA REAL DE EJECUCIÓN · ALL SUITES PASSING</text>
+  <g transform="translate(36, 58)">
+    <rect width="268" height="104" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
+    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1b7f4b">PILOTO 3.5 (OLLAMA)</text>
+    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#17191c">15.4 ms</text>
+    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">Cancelación Pub/Sub (SLO &lt; 500 ms)</text>
+  </g>
+  <g transform="translate(322, 58)">
+    <rect width="268" height="104" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
+    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1b7f4b">LIVE DOCKER E2E</text>
+    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#17191c">12 / 12</text>
+    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">p95 = 5.6 ms · reinicio persistente</text>
+  </g>
+  <g transform="translate(608, 58)">
+    <rect width="268" height="104" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
+    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0e6f7c">BACKEND PYTEST &amp; MYPY</text>
+    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#17191c">21 / 21</text>
+    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">ruff limpio · 63 archivos strict</text>
+  </g>
+  <g transform="translate(894, 58)">
+    <rect width="270" height="104" rx="14" fill="#ffffff" stroke="#e2e2dc"/>
+    <text x="20" y="30" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0e6f7c">FRONTEND &amp; PLAYWRIGHT</text>
+    <text x="20" y="64" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#17191c">8 PNG 2×</text>
+    <text x="20" y="86" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#5a6068">Vitest 2/2 · tsc 0 · 2880×1800</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290" role="img" aria-label="Pilares clave de Aether">
+  <rect width="1200" height="290" rx="18" fill="#0f1114"/>
+  <g transform="translate(0,0)">
+    <rect x="12" y="12" width="582" height="126" rx="16" fill="#171a1f" stroke="#2c313a"/>
+    <text x="38" y="48" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#3eb5c6">01 · MULTI-PROVEEDOR LOCAL &amp; CLOUD</text>
+    <text x="38" y="78" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#f1f3f5">Ollama, OpenAI, Anthropic &amp; Gemini</text>
+    <text x="38" y="106" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9aa3ae">Adaptadores unificados, Circuit Breaker y claves AES-256-GCM con rotación.</text>
+  </g>
+  <g transform="translate(594,0)">
+    <rect x="12" y="12" width="582" height="126" rx="16" fill="#171a1f" stroke="#2c313a"/>
+    <text x="38" y="48" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#3eb5c6">02 · RAG HÍBRIDO TRAZABLE</text>
+    <text x="38" y="78" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#f1f3f5">pgvector HNSW + RRF (k=60)</text>
+    <text x="38" y="106" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9aa3ae">Ingesta anti-zip-bomb (PDF/DOCX/MD/TXT) y citas verificables untrusted.</text>
+  </g>
+  <g transform="translate(0,140)">
+    <rect x="12" y="12" width="582" height="126" rx="16" fill="#171a1f" stroke="#2c313a"/>
+    <text x="38" y="48" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#46c381">03 · AGENTES DEFAULT-DENY</text>
+    <text x="38" y="78" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#f1f3f5">RBAC estricto + OWASP LLM Top 10</text>
+    <text x="38" y="106" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9aa3ae">6 herramientas seguras (calculator AST), prompts versionados y audit_logs.</text>
+  </g>
+  <g transform="translate(594,140)">
+    <rect x="12" y="12" width="582" height="126" rx="16" fill="#171a1f" stroke="#2c313a"/>
+    <text x="38" y="48" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#e5a744">04 · OPERACIÓN &amp; FINOPS</text>
+    <text x="38" y="78" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#f1f3f5">Valkey 8 (BSD-3) + Cancelación 15.4 ms</text>
+    <text x="38" y="106" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9aa3ae">Cookies HttpOnly + CSRF, cuotas diarias/mensuales y Docker Compose reproducible.</text>
+  </g>
+</svg>

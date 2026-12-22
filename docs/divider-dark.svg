@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24" role="img" aria-label="">
+  <line x1="0" y1="12" x2="540" y2="12" stroke="#2c313a" stroke-width="1"/>
+  <circle cx="600" cy="12" r="4" fill="#3eb5c6"/>
+  <line x1="660" y1="12" x2="1200" y2="12" stroke="#2c313a" stroke-width="1"/>
+</svg>
