@@ -231,6 +231,17 @@ aether/
 
 ---
 
+## Decisiones de diseño y trade-offs
+
+| Decisión | Por qué se eligió | Trade-off aceptado y mitigación |
+| :--- | :--- | :--- |
+| **Monolito modular FastAPI + worker ARQ** ([`ADR-001`](docs/adr/ADR-001-monolito-modular-arq.md)) | Despliegue simple y baja latencia entre dominios sin sobrecarga de RPC. | Escalado conjunto del API; mitigado moviendo ingesta y embeddings al worker ARQ. |
+| **PostgreSQL 16 + `pgvector` HNSW + RRF (`k=60`)** ([`ADR-002`](docs/adr/ADR-002-postgres-pgvector-rrf.md)) | Consistencia ACID y permisos por workspace en un solo motor relacional/vectorial. | Techo de escala menor que un clúster vectorial dedicado; óptimo para cientos de miles de chunks por tenant. |
+| **Valkey 8 (BSD-3-Clause) Pub/Sub para cancelación SSE** ([`ADR-005`](docs/adr/ADR-005-cancelacion-pubsub.md), [`ADR-006`](docs/adr/ADR-006-valkey-licencia-bsd.md)) | Licencia permisiva y cancelación cooperativa real en **`15.4 ms`**. | Pub/Sub es *fire-and-forget* ante reinicios; mitigado persistiendo `status=cancelled` en PostgreSQL. |
+| **Agentes `default-deny` + `<retrieved_context untrusted="true">`** ([`ADR-003`](docs/adr/ADR-003-sesiones-httponly-csrf.md)) | Defensa en profundidad frente a *prompt injection* y SSRF post-DNS. | Requiere habilitar explícitamente cada herramienta; prioriza seguridad sobre automatización sin control. |
+
+---
+
 ## Evidencia y benchmarks
 
 <p align="center">
@@ -250,7 +261,7 @@ aether/
 | **Rendimiento en vivo (`/api/v1/workspaces`)** | `PASÓ` | `avg = 4.4 ms`, **`p95 = 5.6 ms`** (SLO `< 250 ms`). |
 | **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASÓ` | **`22/22` tests**, `All checks passed!`, `65` archivos sin errores de tipo. |
 | **Frontend (`tsc`, `vitest`, `vite build`)** | `PASÓ` | `0` errores TypeScript, **`2/2` tests** Vitest, bundle de producción compilado. |
-| **Capturas visuales Retina (`1440×900 @2x`)** | `PASÓ` | **`10` PNGs (`2880×1800`)** + **`social-preview.png` (`1280×640`)**. |
+| **Capturas visuales Retina (`1440×900 @2x`)** | `PASÓ` | **`10` PNGs (`2880×1800`)** + **`social-preview.png` (`2560×1280 @2x`)**. |
 
 ---
 
