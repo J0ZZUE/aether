@@ -86,6 +86,10 @@ Operar IA en producción suele fragmentarse entre interfaces aisladas, API keys 
 
 ## Recorrido visual
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Recorrido interactivo animado por Aether" width="100%" />
+</p>
+
 ### Acceso Zero-Trust con paridad Claro / Oscuro
 
 <p align="center">
