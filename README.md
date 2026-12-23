@@ -269,6 +269,84 @@ aether/
 
 ---
 
+## Casos de uso reales (Escenarios)
+
+<details open>
+<summary><strong>Escenario 1 — RAG híbrido 100% offline con Ollama y citas verificables</strong></summary>
+
+```bash
+curl -N -X POST http://localhost:8000/api/v1/chat/stream \
+  -H "Content-Type: application/json" \
+  -b cookies.txt -H "X-CSRF-Token: $CSRF" \
+  -d '{
+    "workspace_id": "ws_personal",
+    "model": "qwen2.5:7b-instruct",
+    "use_rag": true,
+    "message": "¿Cómo protege Aether las sesiones y el streaming?"
+  }'
+```
+
+```text
+event: context
+data: {"chunks": 2, "fusion": "rrf_k60", "wrapper": "<retrieved_context untrusted=\"true\">"}
+
+event: token
+data: {"delta": "Las sesiones usan Argon2id + cookies HttpOnly..."}
+
+event: citations
+data: {"sources": [{"file": "arquitectura-seguridad.pdf", "page": 3, "rrf_score": 0.0328}]}
+```
+
+</details>
+
+<details>
+<summary><strong>Escenario 2 — Cancelación cooperativa en caliente (<code>15.4 ms</code> vía Valkey 8 Pub/Sub)</strong></summary>
+
+```bash
+curl -X POST http://localhost:8000/api/v1/runs/$RUN_ID/cancel -b cookies.txt -H "X-CSRF-Token: $CSRF"
+```
+
+```text
+HTTP/1.1 202 Accepted
+{"run_id": "run_8f2a...", "signal": "valkey_pubsub", "latency_ms": 15.4, "db_status": "cancelled"}
+```
+
+</details>
+
+<details>
+<summary><strong>Escenario 3 — Bloqueo de archivo hostil (DOCX zip-bomb de 505 entradas)</strong></summary>
+
+```json
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/problem+json
+{
+  "type": "https://aether.local/errors/unsafe-archive",
+  "title": "Archive limit exceeded",
+  "status": 422,
+  "detail": "DOCX archive rejected: 505 entries exceed safe ingestion limit."
+}
+```
+
+</details>
+
+<details>
+<summary><strong>Escenario 4 — Agente <code>default-deny</code> intentando herramienta no autorizada</strong></summary>
+
+```json
+HTTP/1.1 403 Forbidden
+Content-Type: application/problem+json
+{
+  "type": "https://aether.local/errors/tool-denied",
+  "title": "Tool execution denied by policy",
+  "status": 403,
+  "detail": "Agent policy is default-deny; tool 'http_fetch' is not granted for this role."
+}
+```
+
+</details>
+
+---
+
 ## Inicio rápido
 
 ```bash
