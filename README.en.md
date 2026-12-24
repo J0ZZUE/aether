@@ -86,6 +86,10 @@ Running AI in production often fragments across disconnected UIs, leaked API key
 
 ## Visual Tour
 
+<p align="center">
+  <img src="docs/demo.webp" alt="Aether 24-bit live test walkthrough (Hybrid RAG, 15.4 ms SSE cancel, anti-zip-bomb)" width="100%" />
+</p>
+
 ### Zero-Trust Access (Light / Dark Parity)
 
 <p align="center">
@@ -231,6 +235,17 @@ aether/
 
 ---
 
+## Architectural Design Trade-offs
+
+| Decision | Why It Was Chosen | Accepted Trade-off & Mitigation |
+| :--- | :--- | :--- |
+| **Modular FastAPI monolith + ARQ worker** ([`ADR-001`](docs/adr/ADR-001-monolito-modular-arq.md)) | Simple deployment and low latency across domains without RPC overhead. | API scales as a single unit; mitigated by offloading ingestion and embeddings to ARQ. |
+| **PostgreSQL 16 + `pgvector` HNSW + RRF (`k=60`)** ([`ADR-002`](docs/adr/ADR-002-postgres-pgvector-rrf.md)) | ACID consistency and workspace isolation in a single relational/vector engine. | Lower ceiling than a dedicated vector cluster; ideal for hundreds of thousands of chunks per tenant. |
+| **Valkey 8 (BSD-3-Clause) Pub/Sub for SSE cancel** ([`ADR-005`](docs/adr/ADR-005-cancelacion-pubsub.md), [`ADR-006`](docs/adr/ADR-006-valkey-licencia-bsd.md)) | Permissive license and **`15.4 ms`** cooperative stream cancellation. | Pub/Sub is fire-and-forget across restarts; mitigated by persisting `status=cancelled` in PostgreSQL. |
+| **`default-deny` agents + `<retrieved_context untrusted="true">`** ([`ADR-003`](docs/adr/ADR-003-sesiones-httponly-csrf.md)) | Defense-in-depth against prompt injection and post-DNS SSRF. | Requires explicitly granting each tool; prioritizes safety over unrestricted automation. |
+
+---
+
 ## Evidence and Benchmarks
 
 <p align="center">
@@ -251,6 +266,55 @@ aether/
 | **Backend (`pytest`, `ruff`, `mypy --strict`)** | `PASSED` | **`22/22` tests**, `All checks passed!`, `65` source files clean. |
 | **Frontend (`tsc`, `vitest`, `vite build`)** | `PASSED` | `0` TypeScript errors, **`2/2` Vitest tests**, production bundle built. |
 | **Retina visual captures (`1440×900 @2x`)** | `PASSED` | **`10` PNGs (`2880×1800`)** + **`social-preview.png` (`1280×640`)**. |
+
+---
+
+## Real-World Usage Scenarios
+
+<details open>
+<summary><strong>Scenario 1 — 100% offline Hybrid RAG with Ollama & verifiable citations</strong></summary>
+
+```bash
+curl -N -X POST http://localhost:8000/api/v1/chat/stream \
+  -H "Content-Type: application/json" \
+  -b cookies.txt -H "X-CSRF-Token: $CSRF" \
+  -d '{"workspace_id":"ws_personal","model":"qwen2.5:7b-instruct","use_rag":true,"message":"How does Aether protect sessions?"}'
+```
+
+```text
+event: context    -> {"chunks": 2, "fusion": "rrf_k60", "wrapper": "<retrieved_context untrusted=\"true\">"}
+event: citations  -> {"sources": [{"file": "arquitectura-seguridad.pdf", "page": 3, "rrf_score": 0.0328}]}
+```
+
+</details>
+
+<details>
+<summary><strong>Scenario 2 — Cooperative SSE cancellation (<code>15.4 ms</code> via Valkey 8 Pub/Sub)</strong></summary>
+
+```text
+POST /api/v1/runs/$RUN_ID/cancel  ->  202 Accepted
+{"signal": "valkey_pubsub", "latency_ms": 15.4, "db_status": "cancelled"}
+```
+
+</details>
+
+<details>
+<summary><strong>Scenario 3 — Hostile DOCX zip-bomb rejected (<code>422 RFC 9457</code>)</strong></summary>
+
+```json
+{"type":"https://aether.local/errors/unsafe-archive","title":"Archive limit exceeded","status":422,"detail":"DOCX archive rejected: 505 entries exceed safe ingestion limit."}
+```
+
+</details>
+
+<details>
+<summary><strong>Scenario 4 — <code>default-deny</code> agent blocking unauthorized tool (<code>403</code>)</strong></summary>
+
+```json
+{"type":"https://aether.local/errors/tool-denied","title":"Tool execution denied by policy","status":403,"detail":"Agent policy is default-deny; tool 'http_fetch' is not granted for this role."}
+```
+
+</details>
 
 ---
 
