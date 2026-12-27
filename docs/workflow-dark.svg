@@ -1,52 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 242" width="1200" height="242" role="img" aria-label="Aether 4-stage architecture signal flow">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 246" width="1280" height="246" role="img" aria-label="Aether 4-stage architecture signal flow">
   <style>
     @keyframes dashMove { to { stroke-dashoffset: -20; } }
     .flow { animation: dashMove 1.4s linear infinite; }
     @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
   </style>
-  <rect width="1200" height="242" rx="18" fill="#090C12" stroke="#222A38" stroke-width="1.5"/>
+  <rect width="1280" height="246" rx="20" fill="#090C12" stroke="#222A38" stroke-width="1.5"/>
   <text x="28" y="36" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#36C2D6">AETHER · 4-STAGE EXECUTION PIPELINE</text>
   <text x="28" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#F8FAFC">From Zero-Trust session to verifiable Hybrid RAG &amp; cooperative SSE abort</text>
   
   <g transform="translate(28, 82)">
-    <rect width="266" height="122" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
-    <rect x="0" y="0" width="266" height="3" rx="1.5" fill="#36C2D6"/>
+    <rect width="286" height="124" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+    <rect x="0" y="0" width="286" height="3" rx="1.5" fill="#36C2D6"/>
     <rect x="18" y="18" width="32" height="20" rx="6" fill="#161D2A" stroke="#222A38" stroke-width="1"/>
     <text x="34" y="32" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#36C2D6">01</text>
     <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Zero-Trust Session</text>
     <text x="18" y="84" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#CBD5E1">Argon2id · HttpOnly + CSRF</text>
     <text x="18" y="106" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#8E9AAF">RFC 9457 Problem JSON</text>
   </g>
-  <line x1="294" y1="142" x2="320" y2="142" stroke="#222A38" stroke-width="2"/>
-             <line class="flow" x1="294" y1="142" x2="320" y2="142" stroke="#36C2D6" stroke-width="2" stroke-dasharray="5 5"/>
-             <polygon points="314,137 322,142 314,147" fill="#36C2D6"/>
-  <g transform="translate(320, 82)">
-    <rect width="266" height="122" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
-    <rect x="0" y="0" width="266" height="3" rx="1.5" fill="#60A5FA"/>
+  <line x1="314" y1="144" x2="340" y2="144" stroke="#222A38" stroke-width="2"/>
+             <line class="flow" x1="314" y1="144" x2="340" y2="144" stroke="#36C2D6" stroke-width="2" stroke-dasharray="5 5"/>
+             <polygon points="334,139 342,144 334,149" fill="#36C2D6"/>
+  <g transform="translate(340, 82)">
+    <rect width="286" height="124" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+    <rect x="0" y="0" width="286" height="3" rx="1.5" fill="#60A5FA"/>
     <rect x="18" y="18" width="32" height="20" rx="6" fill="#161D2A" stroke="#222A38" stroke-width="1"/>
     <text x="34" y="32" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#60A5FA">02</text>
     <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">FastAPI &amp; KeyVault</text>
     <text x="18" y="84" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#CBD5E1">AES-256-GCM · Post-DNS SSRF</text>
     <text x="18" y="106" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#8E9AAF">Circuit Breaker Adapter</text>
   </g>
-  <line x1="586" y1="142" x2="612" y2="142" stroke="#222A38" stroke-width="2"/>
-             <line class="flow" x1="586" y1="142" x2="612" y2="142" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5 5"/>
-             <polygon points="606,137 614,142 606,147" fill="#60A5FA"/>
-  <g transform="translate(612, 82)">
-    <rect width="266" height="122" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
-    <rect x="0" y="0" width="266" height="3" rx="1.5" fill="#818CF8"/>
+  <line x1="626" y1="144" x2="652" y2="144" stroke="#222A38" stroke-width="2"/>
+             <line class="flow" x1="626" y1="144" x2="652" y2="144" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5 5"/>
+             <polygon points="646,139 654,144 646,149" fill="#60A5FA"/>
+  <g transform="translate(652, 82)">
+    <rect width="286" height="124" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+    <rect x="0" y="0" width="286" height="3" rx="1.5" fill="#818CF8"/>
     <rect x="18" y="18" width="32" height="20" rx="6" fill="#161D2A" stroke="#222A38" stroke-width="1"/>
     <text x="34" y="32" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#818CF8">03</text>
     <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Hybrid RAG Engine</text>
     <text x="18" y="84" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#CBD5E1">PG16 pgvector HNSW + RRF</text>
     <text x="18" y="106" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#8E9AAF">untrusted XML wrapper</text>
   </g>
-  <line x1="878" y1="142" x2="904" y2="142" stroke="#222A38" stroke-width="2"/>
-             <line class="flow" x1="878" y1="142" x2="904" y2="142" stroke="#818CF8" stroke-width="2" stroke-dasharray="5 5"/>
-             <polygon points="898,137 906,142 898,147" fill="#818CF8"/>
-  <g transform="translate(904, 82)">
-    <rect width="266" height="122" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
-    <rect x="0" y="0" width="266" height="3" rx="1.5" fill="#3DD68C"/>
+  <line x1="938" y1="144" x2="964" y2="144" stroke="#222A38" stroke-width="2"/>
+             <line class="flow" x1="938" y1="144" x2="964" y2="144" stroke="#818CF8" stroke-width="2" stroke-dasharray="5 5"/>
+             <polygon points="958,139 966,144 958,149" fill="#818CF8"/>
+  <g transform="translate(964, 82)">
+    <rect width="286" height="124" rx="14" fill="#10151E" stroke="#222A38" stroke-width="1.2"/>
+    <rect x="0" y="0" width="286" height="3" rx="1.5" fill="#3DD68C"/>
     <rect x="18" y="18" width="32" height="20" rx="6" fill="#161D2A" stroke="#222A38" stroke-width="1"/>
     <text x="34" y="32" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#3DD68C">04</text>
     <text x="18" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Stream &amp; Tool Sandbox</text>
