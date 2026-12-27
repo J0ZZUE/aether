@@ -155,6 +155,14 @@ Capturas **Retina `2×` (`2880×1800`)** de la interfaz real `v0.2.0` con **pari
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg" />
+    <img alt="Flujo de arquitectura de Aether en 4 etapas" src="docs/workflow-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg" />
     <img alt="Flujo de ejecución de Aether en 4 etapas" src="docs/workflow-dark.svg" width="100%" />
   </picture>
 </p>
@@ -247,6 +255,14 @@ aether/
 ---
 
 ## Evidencia y benchmarks
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/benchmarks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/benchmarks-light.svg" />
+    <img alt="Telemetría visual de latencia y SLOs verificados en Aether" src="docs/benchmarks-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>

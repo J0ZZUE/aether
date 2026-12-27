@@ -155,6 +155,14 @@ Running AI in production often fragments across disconnected UIs, leaked API key
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg" />
+    <img alt="Aether 4-stage architecture signal flow" src="docs/workflow-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/workflow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/workflow-light.svg" />
     <img alt="Aether 4-stage execution workflow" src="docs/workflow-dark.svg" width="100%" />
   </picture>
 </p>
@@ -247,6 +255,14 @@ aether/
 ---
 
 ## Evidence and Benchmarks
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/benchmarks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/benchmarks-light.svg" />
+    <img alt="Aether verified latency headroom and SLO telemetry" src="docs/benchmarks-dark.svg" width="100%" />
+  </picture>
+</p>
 
 <p align="center">
   <picture>
